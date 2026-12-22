@@ -17,18 +17,18 @@ public class PoliceController : Controller
     // Poliçe listesi: branş ve başlangıç tarihi aralığına göre filtrelenir
     public IActionResult Index(Brans? brans, DateTime? baslangic, DateTime? bitis)
     {
-        var policeler = _db.Policeler.Include(p => p.Musteri).ToList();
+        var query = _db.Policeler.AsNoTracking();
 
         if (brans.HasValue)
-            policeler = policeler.Where(p => p.Brans == brans.Value).ToList();
+            query = query.Where(p => p.Brans == brans.Value);
 
         if (baslangic.HasValue)
-            policeler = policeler.Where(p => p.BaslangicTarihi >= baslangic.Value).ToList();
+            query = query.Where(p => p.BaslangicTarihi >= baslangic.Value);
 
         if (bitis.HasValue)
         {
             var bitisSiniri = bitis.Value.Date.AddDays(1);
-            policeler = policeler.Where(p => p.BaslangicTarihi < bitisSiniri).ToList();
+            query = query.Where(p => p.BaslangicTarihi < bitisSiniri);
         }
 
         var model = new PoliceListeViewModel
@@ -36,7 +36,10 @@ public class PoliceController : Controller
             Brans = brans,
             Baslangic = baslangic,
             Bitis = bitis,
-            Policeler = policeler.OrderByDescending(p => p.BaslangicTarihi).ToList()
+            Policeler = query
+                .Include(p => p.Musteri)
+                .OrderByDescending(p => p.BaslangicTarihi)
+                .ToList()
         };
 
         return View(model);
