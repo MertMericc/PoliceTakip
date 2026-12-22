@@ -1,0 +1,20 @@
+@model Police
+@{
+    ViewData["Title"] = Model.PoliceNo;
+    var tr = new System.Globalization.CultureInfo("tr-TR");
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mb-2">&larr; Listeye dön</a>
+
+<h1 class="h3 mb-3">@Model.PoliceNo</h1>
+
+<table class="table w-auto">
+    <tr><th>Müşteri</th><td>@Model.Musteri?.AdSoyad (@Model.Musteri?.Sehir)</td></tr>
+    <tr><th>Branş</th><td>@Model.Brans</td></tr>
+    <tr><th>Prim</th><td>@Model.Prim.ToString("N2", tr) ₺</td></tr>
+    <tr><th>Başlangıç</th><td>@Model.BaslangicTarihi.ToString("dd.MM.yyyy HH:mm")</td></tr>
+    <tr><th>Bitiş</th><td>@Model.BitisTarihi.ToString("dd.MM.yyyy HH:mm")</td></tr>
+</table>
+
+@* GÖREV 2: Bu buton yenileme teklifi ekranına bağlanacak. *@
+<button type="button" class="btn btn-primary" disabled>Yenileme Teklifi Al</button>
