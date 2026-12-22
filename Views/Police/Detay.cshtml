@@ -16,5 +16,4 @@
     <tr><th>Bitiş</th><td>@Model.BitisTarihi.ToString("dd.MM.yyyy HH:mm")</td></tr>
 </table>
 
-@* GÖREV 2: Bu buton yenileme teklifi ekranına bağlanacak. *@
-<button type="button" class="btn btn-primary" disabled>Yenileme Teklifi Al</button>
+<a asp-action="Teklif" asp-route-id="@Model.Id" class="btn btn-primary">Yenileme Teklifi Al</a>
