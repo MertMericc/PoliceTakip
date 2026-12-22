@@ -26,7 +26,10 @@ public class PoliceController : Controller
             policeler = policeler.Where(p => p.BaslangicTarihi >= baslangic.Value).ToList();
 
         if (bitis.HasValue)
-            policeler = policeler.Where(p => p.BaslangicTarihi <= bitis.Value).ToList();
+        {
+            var bitisSiniri = bitis.Value.Date.AddDays(1);
+            policeler = policeler.Where(p => p.BaslangicTarihi < bitisSiniri).ToList();
+        }
 
         var model = new PoliceListeViewModel
         {
